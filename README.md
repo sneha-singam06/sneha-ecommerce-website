@@ -1,44 +1,34 @@
-# Anon - An eCommerce Website
+cat > README.md <<'EOF'
+# Sneha's Shop — sneha-ecommerce-website
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/anon-ecommerce-website)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/anon-ecommerce-website?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/anon-ecommerce-website?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/3l8Lob4ysI0?style=social)](https://youtu.be/3l8Lob4ysI0)
+A demo ecommerce website customized by **Sneha Singam**.
 
-Anon is a fully responsive ecommerce website, maximum compatiblities in all mobile devices, built using HTML, CSS, and JavaScript.
+**Contact:** snehasingam773@gmail.com
 
-## Demo
+## About
+This project is adapted from an open-source ecommerce demo and customized for learning and personal use.
 
-![Anon Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![Anon Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+## Demo Images
+![Desktop Demo](./website-demo-image/desktop.png)
+![Mobile Demo](./website-demo-image/mobile.png)
 
-## Prerequisites
 
-Before you begin, ensure you have met the following requirements:
 
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
 
-## Installing Anon
+## Run locally
+(Example — adapt to the project's stack)
+1. npm install
+2. npm run dev
+3. Open http://localhost:3000
+EOF
 
-To install **Anon**, follow these steps:
+# update <title> in index.html
+sed -i '' -e "s#<title>[^<]*</title>#<title>${NEW_TITLE}</title>#g" index.html
 
-Linux and macOS:
+# update og:title or author meta if present (no-op if not present)
+grep -Il "og:title" index.html >/dev/null && sed -i '' -e "s#<meta property=\"og:title\" content=\"[^\"]*\"#<meta property=\"og:title\" content=\"${NEW_TITLE}\"#g" index.html
+grep -Il "name=\"author\"" index.html >/dev/null && sed -i '' -e "s#<meta name=\"author\" content=\"[^\"]*\"#<meta name=\"author\" content=\"${NEW_AUTHOR}\"#g" index.html
 
-```bash
-sudo git clone https://github.com/codewithsadee/anon-ecommerce-website.git
-```
-
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/anon-ecommerce-website.git
-```
-
-## Contact
-
-If you want to contact me you can reach me at [Twitter](https://www.twitter.com/codewithsadee).
-
-## License
-
-This project is **free to use** and does not contains any license.
+# stage and commit
+git add README.md index.html
+git commit -m "docs: update README and index title for Sneha's Shop"
